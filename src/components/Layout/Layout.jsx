@@ -1,14 +1,15 @@
 import React from 'react';
 import Navbar from '../Navbar/Navbar';
+import './Layout.css'; 
 
 const Layout = ({ children }) => {
   return (
-    <div className="d-flex">
-      <div className="position-fixed top-0 start-0" style={{ width: '250px', zIndex: 1000, height: '100vh' }}>
+    <div className="layout-wrapper d-flex flex-column flex-md-row">
+      <div className="sidebar-container">
         <Navbar />
       </div>
 
-      <div className="flex-grow-1" style={{ marginLeft: '250px', minHeight: '100vh' }}>
+      <div className="main-content flex-grow-1">
         {children}
       </div>
     </div>

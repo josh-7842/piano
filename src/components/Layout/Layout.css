@@ -1,0 +1,31 @@
+/* Mobile First (< 768px) */
+.sidebar-container {
+  width: 100%;
+  height: auto;
+  z-index: 1000;
+  position: sticky;
+  top: 0;
+}
+
+.main-content {
+  margin-left: 0;
+  min-height: 100vh;
+  width: 100%;
+  overflow-x: hidden;
+}
+
+/* Desktop (>= 768px) */
+@media (min-width: 768px) {
+  .sidebar-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 250px;
+    height: 100vh;
+  }
+
+  .main-content {
+    margin-left: 250px;
+    width: calc(100% - 250px);
+  }
+}

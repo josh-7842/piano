@@ -1,26 +1,40 @@
 import React from "react";
 
 const Gallery = () => {
-  return (
-    <div className="container-fluid">
-      <div id="myCarousel" className="carousel slide" data-bs-ride="carousel">
-        <div className="carousel-indicators">
-          <button type="button" data-bs-target="#myCarousel" data-bs-slide-to="0" className="active" aria-current="true" aria-label="Slide 1"></button>
-          <button type="button" data-bs-target="#myCarousel" data-bs-slide-to="1" aria-label="Slide 2"></button>
-          <button type="button" data-bs-target="#myCarousel" data-bs-slide-to="2" aria-label="Slide 3"></button>
-        </div>
-      <div className="carousel-inner">
-  <div className="carousel-item active">
-    <img src="/images/rimg1.jpeg" className="d-block w-100 vh-100 object-fit-cover" alt="pict1" />
-  </div>
-  <div className="carousel-item">
-    <img src="/images/rimg2.webp" className="d-block w-100 vh-100 object-fit-cover" alt="pict2" />
-  </div>
-  <div className="carousel-item">
-    <img src="/images/rimg3.jpg" className="d-block w-100 vh-100 object-fit-cover" alt="pict3" />
-  </div>
-</div>
+  const slides = [
+    { src: "/images/rimg1.jpeg", alt: "pict1" },
+    { src: "/images/rimg2.webp", alt: "pict2" },
+    { src: "/images/rimg3.jpg", alt: "pict3" },
+  ];
 
+  return (
+    <div className="container-fluid px-0" style={{ height: "100dvh", backgroundColor: "#111", overflow: "hidden" }}>
+      <div id="myCarousel" className="carousel slide h-100" data-bs-ride="carousel">
+        <div className="carousel-indicators">
+          {slides.map((_, idx) => (
+            <button
+              key={idx}
+              type="button"
+              data-bs-target="#myCarousel"
+              data-bs-slide-to={idx}
+              className={idx === 0 ? "active" : ""}
+              aria-current={idx === 0 ? "true" : undefined}
+              aria-label={`Slide ${idx + 1}`}
+            />
+          ))}
+        </div>
+
+        <div className="carousel-inner h-100">
+          {slides.map((slide, idx) => (
+            <div className={`carousel-item h-100 ${idx === 0 ? "active" : ""}`} key={idx}>
+              <img
+                src={slide.src}
+                className="d-block w-100 h-100 object-fit-cover"
+                alt={slide.alt}
+              />
+            </div>
+          ))}
+        </div>
 
         <button className="carousel-control-prev" type="button" data-bs-target="#myCarousel" data-bs-slide="prev">
           <span className="carousel-control-prev-icon" aria-hidden="true"></span>

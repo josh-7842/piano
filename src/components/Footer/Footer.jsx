@@ -11,29 +11,28 @@ const Footer = () => {
       const windowHeight = window.innerHeight;
       const docHeight = document.documentElement.scrollHeight;
 
-      // Show footer only when scrolled to bottom
-      if (scrollTop + windowHeight >= docHeight) {
+      if (scrollTop + windowHeight >= docHeight - 20) {
         setShowFooter(true);
       } else {
         setShowFooter(false);
       }
     };
 
-    window.addEventListener("scroll", handleScroll);
+    handleScroll();
+    window.addEventListener("scroll", handleScroll, { passive: true });
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
   const isHomePage = location.pathname === "/";
 
-  // On home page: only show when scrolled to bottom
   if (isHomePage && !showFooter) return null;
 
   return (
     <footer
       className="text-white py-3"
-      style={{ backgroundColor: "rgba(40, 40, 43)" }}
+      style={{ backgroundColor: "rgb(40, 40, 43)" }}
     >
-      <div className="container d-flex flex-column flex-md-row justify-content-evenly align-items-center text-center text-md-start">
+      <div className="container d-flex flex-column flex-md-row justify-content-evenly align-items-center gap-2 text-center text-md-start">
         <div className="fw-bold">RYTHM PIANO TUITION</div>
         <div>Coimbatore, Tamil Nadu, India</div>
         <div>Email: rythm@gmail.com</div>
