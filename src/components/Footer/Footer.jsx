@@ -33,9 +33,9 @@ const Footer = () => {
       style={{ backgroundColor: "rgb(40, 40, 43)" }}
     >
       <div className="container d-flex flex-column flex-md-row justify-content-evenly align-items-center gap-2 text-center text-md-start">
-        <div className="fw-bold">RYTHM PIANO TUITION</div>
+        <div className="fw-bold">NoteSpace Piano Tuition</div>
         <div>Coimbatore, Tamil Nadu, India</div>
-        <div>Email: rythm@gmail.com</div>
+        <div>Email: notespace@gmail.com</div>
         <div>Phone: 4567891230</div>
       </div>
     </footer>

@@ -16,7 +16,7 @@ const Navbar = () => {
           className="d-flex align-items-center gap-2 text-white text-decoration-none"
         >
           <img src="/images/titlelogo.avif" alt="Logo" style={{ height: '45px', width: 'auto' }} />
-          <span className="fs-6 fs-md-5 fw-bold">Rythm's Piano Tuition</span>
+          <span className="fs-6 fs-md-5 fw-bold">NoteSpace Piano Tuition</span>
         </Link>
 
         <button
